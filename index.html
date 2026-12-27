@@ -3,62 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>SAYUM MART - Online Grocery Store</title>
 
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f8f2;
-  color: #222;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f8f2;
+ color:#222;
 }
-header {
-  background: #176b36;
-  color: white;
-  text-align: center;
-  padding: 25px 10px;
+
+header{
+ background:#14532d;
+ color:white;
+ text-align:center;
+ padding:25px 10px;
 }
-header h1 { margin: 0; font-size: 32px; }
-header p { margin-bottom: 0; }
-.banner {
-  text-align: center;
-  padding: 25px 10px;
+
+header h1{font-size:32px;margin:0}
+header p{margin-bottom:0}
+
+.banner{
+ background:linear-gradient(135deg,#14532d,#d4af37);
+ color:white;
+ text-align:center;
+ padding:35px 15px;
+ margin:15px;
+ border-radius:15px;
 }
-h2 {
-  text-align: center;
-  color: #176b36;
+
+h2{
+ text-align:center;
+ color:#14532d;
 }
-.products {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  padding: 12px;
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ padding:12px;
 }
-.card {
-  background: white;
-  padding: 18px 8px;
-  text-align: center;
-  border-radius: 12px;
-  box-shadow: 0 2px 7px #ccc;
+
+.card{
+ background:white;
+ border-radius:12px;
+ padding:10px;
+ text-align:center;
+ box-shadow:0 2px 7px #ccc;
+ border:1px solid #e5e5e5;
 }
-.card h3 { font-size: 17px; }
-button {
-  background: #176b36;
-  color: white;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 7px;
-  font-size: 15px;
+
+.card img{
+ width:100%;
+ height:125px;
+ object-fit:cover;
+ border-radius:9px;
 }
-.order {
-  text-align: center;
-  padding: 25px;
+
+.card h3{
+ color:#14532d;
+ font-size:16px;
 }
-footer {
-  background: #176b36;
-  color: white;
-  text-align: center;
-  padding: 20px;
+
+.card p{
+ font-size:14px;
+}
+
+.price{
+ color:#b45309;
+ font-weight:bold;
+}
+
+button{
+ background:#128c45;
+ color:white;
+ border:0;
+ padding:11px;
+ border-radius:7px;
+ font-size:14px;
+ width:100%;
+}
+
+.order{
+ text-align:center;
+ padding:25px;
+}
+
+.order button{
+ max-width:250px;
+}
+
+footer{
+ background:#14532d;
+ color:white;
+ text-align:center;
+ padding:20px;
+ margin-top:20px;
+}
+
+@media(min-width:650px){
+ .products{
+ grid-template-columns:repeat(3,1fr);
+ }
 }
 </style>
 </head>
@@ -71,186 +120,126 @@ footer {
 </header>
 
 <div class="banner">
-<h2>स्वागत है SAYUM MART में</h2>
-<p>किराना, दूध, फल और सब्जियां अब एक ही जगह!</p>
+<h2 style="color:white">स्वागत है SAYUM MART में</h2>
+<h3>हर घर की जरूरत, अब आपके मोबाइल पर!</h3>
+<p>किराना • दूध • फल • सब्जियां • किचन सामान</p>
 </div>
 
-<h2>हमारी कैटेगरी</h2>
+<h2>हमारी सभी कैटेगरी</h2>
 
 <div class="products">
 
 <div class="card">
-<h3>🛍️ किराना सामान</h3>
-<p>चावल, आटा, दाल, तेल</p>
-<button onclick="order('किराना सामान')">ऑर्डर करें</button>
+<img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400" alt="दूध">
+<h3>🥛 दूध, दही और मक्खन</h3>
+<p>ताजा दूध, दही, मक्खन</p>
+<p class="price">कीमत दुकान से पुष्टि करें</p>
+<button onclick="order('दूध, दही और मक्खन')">ऑर्डर करें</button>
 </div>
 
 <div class="card">
-<h3>🥛 दूध और पनीर</h3>
-<p>दूध, दही, पनीर</p>
-<button onclick="order('दूध और पनीर')">ऑर्डर करें</button>
+<img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400" alt="पनीर">
+<h3>🧀 पनीर</h3>
+<p>ताजा पनीर</p>
+<p class="price">कीमत दुकान से पुष्टि करें</p>
+<button onclick="order('पनीर')">ऑर्डर करें</button>
 </div>
 
 <div class="card">
-<h3>🥦 सब्जियां</h3>
-<p>ताजी हरी सब्जियां</p>
-<button onclick="order('सब्जियां')">ऑर्डर करें</button>
+<img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=400" alt="फल">
+<h3>🍎 ताजे फल</h3>
+<p>सेब, केला, अंगूर और अन्य फल</p>
+<p class="price">कीमत दुकान से पुष्टि करें</p>
+<button onclick="order('ताजे फल')">ऑर्डर करें</button>
 </div>
 
 <div class="card">
-<h3>🍎 फल</h3>
-<p>मौसमी ताजे फल</p>
-<button onclick="order('फल')">ऑर्डर करें</button>
+<img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400" alt="सब्जियां">
+<h3>🥦 हरी सब्जियां</h3>
+<p>आलू, प्याज, टमाटर और हरी सब्जियां</p>
+<p class="price">कीमत दुकान से पुष्टि करें</p>
+<button onclick="order('हरी सब्जियां')">ऑर्डर करें</button>
 </div>
 
 <div class="card">
+<img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400" alt="चावल">
+<h3>🍚 चावल और आटा</h3>
+<p>चावल, गेहूं का आटा</p>
+<p class="price">कीमत दुकान से पुष्टि करें</p>
+<button onclick="order('चावल और आटा')">ऑर्डर करें</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400" alt="तेल">
+<h3>🛢️ तेल और घी</h3>
+<p>सरसों तेल, रिफाइंड तेल और घी</p>
+<p class="price">कीमत दुकान से पुष्टि करें</p>
+<button onclick="order('तेल और घी')">ऑर्डर करें</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400" alt="मसाले">
+<h3>🌶️ दाल और मसाले</h3>
+<p>दाल, हल्दी, मिर्च और मसाले</p>
+<p class="price">कीमत दुकान से पुष्टि करें</p>
+<button onclick="order('दाल और मसाले')">ऑर्डर करें</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400" alt="स्नैक्स">
+<h3>🍪 बिस्कुट और स्नैक्स</h3>
+<p>बिस्कुट, नमकीन और चिप्स</p>
+<p class="price">कीमत दुकान से पुष्टि करें</p>
+<button onclick="order('बिस्कुट और स्नैक्स')">ऑर्डर करें</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400" alt="ब्रेड">
+<h3>🍞 ब्रेड और बेकरी</h3>
+<p>ब्रेड, पाव और बेकरी सामान</p>
+<p class="price">कीमत दुकान से पुष्टि करें</p>
+<button onclick="order('ब्रेड और बेकरी')">ऑर्डर करें</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400" alt="किचन">
 <h3>🍳 किचन सामान</h3>
 <p>रसोई की जरूरी चीजें</p>
+<p class="price">कीमत दुकान से पुष्टि करें</p>
 <button onclick="order('किचन सामान')">ऑर्डर करें</button>
-</div>
-
-<div class="card">
-<h3>🛒 अन्य सामान</h3>
-<p>रोजमर्रा की जरूरतें</p>
-<button onclick="order('अन्य सामान')">ऑर्डर करें</button>
 </div>
 
 </div>
 
 <div class="order">
-<h2>WhatsApp से ऑर्डर करें</h2>
+<h2>📲 WhatsApp से ऑर्डर करें</h2>
 <p>अपनी जरूरत का सामान हमें बताएं।</p>
+
 <button onclick="order('सामान की जानकारी')">
 WhatsApp पर संपर्क करें
 </button>
 </div>
 
 <footer>
-<h3>SAYUM MART</h3>
+<h3>🛒 SAYUM MART</h3>
 <p>आपका भरोसा, हमारी सेवा।</p>
 <p>Jivan Jyoti, Surat, Gujarat</p>
 <p>© 2026 SAYUM MART</p>
 </footer>
 
 <script>
-function order(item) {
- let number = "917281030630";
-  let message = "नमस्ते SAYUM MART, मुझे " + item + " चाहिए। कृपया जानकारी दें।";
-  window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank");
+function order(item){
+ let number="917281030630";
+ let message="नमस्ते SAYUM MART, मुझे "+item+
+ " चाहिए। कृपया कीमत और उपलब्धता बताएं।";
+
+ window.open(
+ "https://wa.me/"+number+
+ "?text="+encodeURIComponent(message),
+ "_blank"
+ );
 }
 </script>
-<style>
-body {
-  background: #f5f7ed;
-}
-.banner {
-  background: linear-gradient(135deg,#14532d,#d4af37);
-  color: white;
-  padding: 30px 15px;
-  border-radius: 15px;
-  margin: 15px;
-}
-.card {
-  border: 1px solid #d4af37;
-  transition: 0.3s;
-}
-.card button {
-  background: #14532d;
-  color: white;
-  font-weight: bold;
-}
-</style>
 
-<div class="banner">
-  <h2>🌿 SAYUM MART</h2>
-  <h3>हर घर की जरूरत, अब आपके मोबाइल पर!</h3>
-  <p>किराना • दूध • फल • सब्जियां</p>
-</div>
-  <h2>हमारे किराना उत्पाद</h2>
-
-<div class="products">
-
-<div class="card">
-<h3>🍚 चावल</h3>
-<p>ताजा चावल</p>
-<p>कीमत पूछें</p>
-</div>
-
-<div class="card">
-<h3>🌾 आटा</h3>
-<p>गेहूं का आटा</p>
-<p>कीमत पूछें</p>
-</div>
-
-<div class="card">
-<h3>🥣 दाल</h3>
-<p>अच्छी गुणवत्ता की दाल</p>
-<p>कीमत पूछें</p>
-</div>
-
-<div class="card">
-<h3>🍬 चीनी</h3>
-<p>साफ और अच्छी चीनी</p>
-<p>कीमत पूछें</p>
-</div>
-
-<div class="card">
-<h3>🫗 सरसों तेल</h3>
-<p>खाने का तेल</p>
-<p>कीमत पूछें</p>
-</div>
-
-</div> <h2>हमारे किराना उत्पाद</h2>
-  
-<div class="products">
-</div>
-<h2>हमारे सभी उत्पाद</h2>
-
-<div class="products">
-
-<section id="sayum-products">
-<style>
-#sayum-products{padding:15px;background:#f7f9f2;font-family:Arial}
-#sayum-products h2{text-align:center;color:#14532d}
-.sayum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.sayum-card{background:white;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 7px #ddd}
-.sayum-card img{width:100%;height:115px;object-fit:cover;border-radius:9px}
-.sayum-card h3{font-size:16px;color:#14532d}
-.sayum-card p{font-weight:bold}
-.sayum-card a{display:block;background:#128c45;color:white;padding:10px;border-radius:8px;text-decoration:none}
-</style>
-
-<h2>🛒 SAYUM MART</h2>
-<p style="text-align:center">हर घर की जरूरत, अब आपके मोबाइल पर!</p>
-
-<div class="sayum-grid" id="sayum-list"></div>
-
-<script>
-const products = [
-["दूध","https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400"],
-["दही","https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400"],
-["पनीर","https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400"],
-["फल","https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=400"],
-["सब्जियाँ","https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400"],
-["चावल","https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400"],
-["तेल और मसाले","https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400"],
-["बिस्कुट और स्नैक्स","https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400"],
-["ब्रेड और बेकरी","https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400"],
-["किचन सामान","https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400"]
-];
-
-document.getElementById("sayum-list").innerHTML =
-products.map(p => `
-<div class="sayum-card">
-<img src="${p[1]}" alt="${p[0]}">
-<h3>${p[0]}</h3>
-<p>कीमत: जल्द उपलब्ध</p>
-<a href="https://wa.me/" target="_blank">ऑर्डर करें</a>
-</div>
-`).join("");
-</script>
-</section>
-
-</div>  
 </body>
 </html>
