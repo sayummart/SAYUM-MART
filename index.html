@@ -230,8 +230,25 @@ WhatsApp पर संपर्क करें
 <script>
 function order(item){
  let number="917281030630";
- let message="नमस्ते SAYUM MART, मुझे "+item+
- " चाहिए। कृपया कीमत और उपलब्धता बताएं।";
+
+ let name=prompt("अपना नाम लिखें:");
+ if(!name) return;
+
+ let mobile=prompt("अपना मोबाइल नंबर लिखें:");
+ if(!mobile) return;
+
+ let address=prompt("अपना पूरा डिलीवरी पता लिखें:");
+ if(!address) return;
+
+ let message="नमस्ते SAYUM MART!\n"+
+ "सामान: "+item+"\n"+
+ "नाम: "+name+"\n"+
+ "मोबाइल: "+mobile+"\n"+
+ "पता: "+address+"\n"+
+ "कृपया कीमत और उपलब्धता बताएं।";
+
+ window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank");
+}
 
  window.open(
  "https://wa.me/"+number+
