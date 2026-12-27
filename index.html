@@ -3,275 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>SAYUM MART - Online Grocery Store</title>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f5f8f2;
- color:#222;
-}
-
-header{
- background:#14532d;
- color:white;
- text-align:center;
- padding:25px 10px;
-}
-
-header h1{font-size:32px;margin:0}
-header p{margin-bottom:0}
-
-.banner{
- background:linear-gradient(135deg,#14532d,#d4af37);
- color:white;
- text-align:center;
- padding:35px 15px;
- margin:15px;
- border-radius:15px;
-}
-
-h2{
- text-align:center;
- color:#14532d;
-}
-
-.products{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- padding:12px;
-}
-
-.card{
- background:white;
- border-radius:12px;
- padding:10px;
- text-align:center;
- box-shadow:0 2px 7px #ccc;
- border:1px solid #e5e5e5;
-}
-
-.card img{
- width:100%;
- height:125px;
- object-fit:cover;
- border-radius:9px;
-}
-
-.card h3{
- color:#14532d;
- font-size:16px;
-}
-
-.card p{
- font-size:14px;
-}
-
-.price{
- color:#b45309;
- font-weight:bold;
-}
-
-button{
- background:#128c45;
- color:white;
- border:0;
- padding:11px;
- border-radius:7px;
- font-size:14px;
- width:100%;
-}
-
-.order{
- text-align:center;
- padding:25px;
-}
-
-.order button{
- max-width:250px;
-}
-
-footer{
- background:#14532d;
- color:white;
- text-align:center;
- padding:20px;
- margin-top:20px;
-}
-
-@media(min-width:650px){
- .products{
- grid-template-columns:repeat(3,1fr);
- }
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f2;color:#243326}
+header{background:#126b3a;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:32px}
+header p{margin:8px 0 0}
+nav{background:#084d2a;padding:12px;text-align:center;position:sticky;top:0;z-index:5}
+nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold}
+.hero{padding:35px 18px;text-align:center;background:linear-gradient(120deg,#d8f5d8,#fff2c9)}
+.hero h2{font-size:27px;color:#126b3a;margin:0 0 10px}
+.hero p{line-height:1.6}
+.button{background:#138343;color:white;border:0;border-radius:8px;padding:12px 18px;font-size:16px;font-weight:bold;cursor:pointer}
+.section{padding:25px 14px;max-width:1100px;margin:auto}
+.section h2{text-align:center;color:#126b3a}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:10px 0}
+.categories a{white-space:nowrap;background:#e0f2df;color:#126b3a;padding:10px 14px;border-radius:20px;text-decoration:none}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 9px #0001;padding-bottom:13px;text-align:center}
+.card img{width:100%;height:125px;object-fit:cover}
+.card h3{font-size:16px;margin:10px 4px 5px}
+.card p{font-size:13px;color:#647568;margin:5px}
+.price{color:#126b3a!important;font-weight:bold;font-size:14px!important}
+.card button{margin-top:7px}
+.cartbox,.formbox{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 9px #0001;margin-top:15px}
+.cartitem{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:10px 0}
+.qty button{padding:4px 9px;border:0;background:#e0f2df;border-radius:5px}
+input,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+footer{background:#084d2a;color:white;text-align:center;padding:25px 12px;margin-top:30px}
+footer a{color:#fff}
+.notice{background:#fff4d6;padding:12px;border-radius:8px;text-align:center;margin:15px 0}
+@media(max-width:400px){header h1{font-size:27px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>🛒 SAYUM MART</h1>
-<p>आपकी अपनी ऑनलाइन किराना दुकान</p>
+<p>आपकी जरूरत का सामान, आपके घर तक!</p>
+<p>📍 Jivan Jyoti, Surat, Gujarat</p>
 </header>
 
-<div class="banner">
-<h2 style="color:white">स्वागत है SAYUM MART में</h2>
-<h3>हर घर की जरूरत, अब आपके मोबाइल पर!</h3>
-<p>किराना • दूध • फल • सब्जियां • किचन सामान</p>
+<nav>
+<a href="#home">होम</a>
+<a href="#products">सामान</a>
+<a href="#cart">कार्ट 🛒</a>
+<a href="#contact">संपर्क</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>आपका अपना ऑनलाइन किराना स्टोर</h2>
+<p>दूध, पनीर, फल, सब्जियाँ और रोजमर्रा का जरूरी सामान अब ऑनलाइन ऑर्डर करें।</p>
+<a href="#products"><button class="button">सामान देखें</button></a>
+</section>
+
+<section class="section" id="products">
+<h2>हमारी सामान की सूची</h2>
+<div class="categories">
+<a href="#dairy">दूध और डेयरी</a>
+<a href="#fruits">फल</a>
+<a href="#vegetables">सब्जियाँ</a>
+<a href="#grocery">किराना</a>
+<a href="#snacks">नाश्ता</a>
+<a href="#kitchen">किचन</a>
 </div>
 
-<h2>हमारी सभी कैटेगरी</h2>
+<div class="notice">हर सामान का आज का भाव और उपलब्धता WhatsApp पर पुष्टि करके बताएँगे।</div>
 
+<h2 id="dairy">🥛 दूध और डेयरी</h2>
 <div class="products">
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400" alt="दूध">
-<h3>🥛 दूध, दही और मक्खन</h3>
-<p>ताजा दूध, दही, मक्खन</p>
-<p class="price">कीमत दुकान से पुष्टि करें</p>
-<button onclick="order('दूध, दही और मक्खन')">ऑर्डर करें</button>
+<div class="card"><img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500" alt="दूध"><h3>ताजा दूध</h3><p>500 ml / 1 लीटर</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('ताजा दूध - 500 ml / 1 लीटर')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=500" alt="पनीर"><h3>पनीर</h3><p>250 ग्राम / 500 ग्राम</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('पनीर - 250/500 ग्राम')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500" alt="दही"><h3>दही</h3><p>500 ग्राम</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('दही - 500 ग्राम')">कार्ट में डालें</button></div>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400" alt="पनीर">
-<h3>🧀 पनीर</h3>
-<p>ताजा पनीर</p>
-<p class="price">कीमत दुकान से पुष्टि करें</p>
-<button onclick="order('पनीर')">ऑर्डर करें</button>
+<h2 id="fruits">🍎 ताजे फल</h2>
+<div class="products">
+<div class="card"><img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500" alt="केला"><h3>केला</h3><p>प्रति दर्जन</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('केला - 1 दर्जन')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500" alt="सेब"><h3>सेब</h3><p>प्रति किलो</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('सेब - 1 किलो')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1547514701-42782101795e?w=500" alt="संतरा"><h3>संतरा</h3><p>प्रति किलो</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('संतरा - 1 किलो')">कार्ट में डालें</button></div>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=400" alt="फल">
-<h3>🍎 ताजे फल</h3>
-<p>सेब, केला, अंगूर और अन्य फल</p>
-<p class="price">कीमत दुकान से पुष्टि करें</p>
-<button onclick="order('ताजे फल')">ऑर्डर करें</button>
+<h2 id="vegetables">🥦 ताजी सब्जियाँ</h2>
+<div class="products">
+<div class="card"><img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500" alt="टमाटर"><h3>टमाटर</h3><p>प्रति किलो</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('टमाटर - 1 किलो')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500" alt="आलू"><h3>आलू</h3><p>प्रति किलो</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('आलू - 1 किलो')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?w=500" alt="प्याज"><h3>प्याज</h3><p>प्रति किलो</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('प्याज - 1 किलो')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=500" alt="हरी सब्जियाँ"><h3>हरी सब्जियाँ</h3><p>मौसमी सब्जियाँ</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('हरी सब्जियाँ - मात्रा बताएं')">कार्ट में डालें</button></div>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400" alt="सब्जियां">
-<h3>🥦 हरी सब्जियां</h3>
-<p>आलू, प्याज, टमाटर और हरी सब्जियां</p>
-<p class="price">कीमत दुकान से पुष्टि करें</p>
-<button onclick="order('हरी सब्जियां')">ऑर्डर करें</button>
+<h2 id="grocery">🌾 किराना सामान</h2>
+<div class="products">
+<div class="card"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500" alt="चावल"><h3>चावल</h3><p>1 किलो / 5 किलो</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('चावल - 1/5 किलो')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=500" alt="आटा"><h3>गेहूँ का आटा</h3><p>1 किलो / 5 किलो</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('गेहूँ का आटा - 1/5 किलो')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=500" alt="दाल"><h3>दाल</h3><p>अरहर / मूंग / मसूर</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('दाल - प्रकार और मात्रा बताएं')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500" alt="तेल"><h3>खाने का तेल</h3><p>1 लीटर</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('खाने का तेल - 1 लीटर')">कार्ट में डालें</button></div>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400" alt="चावल">
-<h3>🍚 चावल और आटा</h3>
-<p>चावल, गेहूं का आटा</p>
-<p class="price">कीमत दुकान से पुष्टि करें</p>
-<button onclick="order('चावल और आटा')">ऑर्डर करें</button>
+<h2 id="snacks">🍪 बिस्कुट और नाश्ता</h2>
+<div class="products">
+<div class="card"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500" alt="बिस्कुट"><h3>बिस्कुट</h3><p>अलग-अलग प्रकार</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('बिस्कुट - प्रकार बताएं')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500" alt="ब्रेड"><h3>ब्रेड</h3><p>पैक</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('ब्रेड - 1 पैक')">कार्ट में डालें</button></div>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400" alt="तेल">
-<h3>🛢️ तेल और घी</h3>
-<p>सरसों तेल, रिफाइंड तेल और घी</p>
-<p class="price">कीमत दुकान से पुष्टि करें</p>
-<button onclick="order('तेल और घी')">ऑर्डर करें</button>
+<h2 id="kitchen">🍳 किचन की जरूरी चीजें</h2>
+<div class="products">
+<div class="card"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500" alt="मसाले"><h3>मसाले</h3><p>हल्दी / मिर्च / धनिया</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('मसाले - प्रकार बताएं')">कार्ट में डालें</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500" alt="घी"><h3>घी</h3><p>पैक</p><p class="price">आज का भाव पूछें</p><button class="button" onclick="add('घी - मात्रा बताएं')">कार्ट में डालें</button></div>
+</div>
+</section>
+
+<section class="section" id="cart">
+<h2>🛒 आपका शॉपिंग कार्ट</h2>
+<div class="cartbox">
+<div id="cartitems">अभी कार्ट खाली है। सामान जोड़ने के लिए ऊपर जाएँ।</div>
+<p><b>कुल सामान: <span id="total">0</span></b></p>
+<p>अंतिम कीमत WhatsApp पर पुष्टि की जाएगी।</p>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400" alt="मसाले">
-<h3>🌶️ दाल और मसाले</h3>
-<p>दाल, हल्दी, मिर्च और मसाले</p>
-<p class="price">कीमत दुकान से पुष्टि करें</p>
-<button onclick="order('दाल और मसाले')">ऑर्डर करें</button>
+<div class="formbox">
+<h2>ऑर्डर की जानकारी</h2>
+<label>आपका नाम</label>
+<input id="name" placeholder="अपना पूरा नाम लिखें">
+<label>मोबाइल नंबर</label>
+<input id="mobile" type="tel" placeholder="अपना मोबाइल नंबर लिखें">
+<label>पूरा डिलीवरी पता</label>
+<textarea id="address" rows="3" placeholder="मकान नंबर, गली, इलाका और शहर लिखें"></textarea>
+<button class="button" style="width:100%" onclick="sendOrder()">WhatsApp पर ऑर्डर भेजें</button>
 </div>
+</section>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400" alt="स्नैक्स">
-<h3>🍪 बिस्कुट और स्नैक्स</h3>
-<p>बिस्कुट, नमकीन और चिप्स</p>
-<p class="price">कीमत दुकान से पुष्टि करें</p>
-<button onclick="order('बिस्कुट और स्नैक्स')">ऑर्डर करें</button>
+<section class="section" id="contact">
+<h2>📞 हमसे संपर्क करें</h2>
+<div class="notice">
+<p><b>SAYUM MART</b></p>
+<p>📍 Jivan Jyoti, Surat, Gujarat</p>
+<p>📱 WhatsApp: 7281030630</p>
+<p>डिलीवरी चार्ज और समय ऑर्डर की पुष्टि के समय बताए जाएँगे।</p>
+<a href="https://wa.me/917281030630"><button class="button">WhatsApp पर बात करें</button></a>
 </div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400" alt="ब्रेड">
-<h3>🍞 ब्रेड और बेकरी</h3>
-<p>ब्रेड, पाव और बेकरी सामान</p>
-<p class="price">कीमत दुकान से पुष्टि करें</p>
-<button onclick="order('ब्रेड और बेकरी')">ऑर्डर करें</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400" alt="किचन">
-<h3>🍳 किचन सामान</h3>
-<p>रसोई की जरूरी चीजें</p>
-<p class="price">कीमत दुकान से पुष्टि करें</p>
-<button onclick="order('किचन सामान')">ऑर्डर करें</button>
-</div>
-
-</div>
-
-<div class="order">
-<h2>📲 WhatsApp से ऑर्डर करें</h2>
-<p>अपनी जरूरत का सामान हमें बताएं।</p>
-
-<button onclick="order('सामान की जानकारी')">
-WhatsApp पर संपर्क करें
-</button>
-</div>
+</section>
 
 <footer>
-<h3>🛒 SAYUM MART</h3>
-<p>आपका भरोसा, हमारी सेवा।</p>
-<p>Jivan Jyoti, Surat, Gujarat</p>
-<p>© 2026 SAYUM MART</p>
+<h3>SAYUM MART</h3>
+<p>आपका अपना ऑनलाइन किराना स्टोर</p>
+<p>हर रोज की जरूरत, एक ही जगह।</p>
+<p>© SAYUM MART</p>
 </footer>
 
 <script>
-function order(item){
- let number="917281030630";
+let cart=[];
 
- let name=prompt("अपना नाम लिखें:");
- if(!name) return;
+function add(item){
+ let found=cart.find(x=>x.name===item);
+ if(found){found.qty++}
+ else{cart.push({name:item,qty:1})}
+ showCart();
+ alert(item+" कार्ट में जोड़ दिया गया।");
+}
 
- let mobile=prompt("अपना मोबाइल नंबर लिखें:");
- if(!mobile) return;
+function changeQty(index,amount){
+ cart[index].qty+=amount;
+ if(cart[index].qty<=0){cart.splice(index,1)}
+ showCart();
+}
 
- let address=prompt("अपना पूरा डिलीवरी पता लिखें:");
- if(!address) return;
+function showCart(){
+ let box=document.getElementById("cartitems");
+ let total=0;
+ if(cart.length===0){
+ box.innerHTML="अभी कार्ट खाली है। सामान जोड़ने के लिए ऊपर जाएँ।";
+ }else{
+ box.innerHTML=cart.map((item,i)=>{
+ total+=item.qty;
+ return `<div class="cartitem">
+ <span>${item.name}</span>
+ <span class="qty">
+ <button onclick="changeQty(${i},-1)">−</button>
+ ${item.qty}
+ <button onclick="changeQty(${i},1)">+</button>
+ </span></div>`;
+ }).join("");
+ }
+ document.getElementById("total").innerText=total;
+}
 
- let message="नमस्ते SAYUM MART!\n"+
- "सामान: "+item+"\n"+
- "नाम: "+name+"\n"+
- "मोबाइल: "+mobile+"\n"+
- "पता: "+address+"\n"+
- "कृपया कीमत और उपलब्धता बताएं।";
+function sendOrder(){
+ if(cart.length===0){
+ alert("पहले कार्ट में सामान जोड़ें।");
+ return;
+ }
+ let name=document.getElementById("name").value.trim();
+ let mobile=document.getElementById("mobile").value.trim();
+ let address=document.getElementById("address").value.trim();
 
- window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank");
+ if(!name||!mobile||!address){
+ alert("कृपया नाम, मोबाइल नंबर और पूरा पता भरें।");
+ return;
+ }
+ if(!/^[6-9]\d{9}$/.test(mobile)){
+ alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें।");
+ return;
+ }
+
+ let items=cart.map(x=>x.name+" - "+x.qty+" मात्रा").join("\n");
+ let message="नमस्ते SAYUM MART!\n\nमुझे ये सामान ऑर्डर करना है:\n"+items+
+ "\n\nनाम: "+name+
+ "\nमोबाइल: "+mobile+
+ "\nपता: "+address+
+ "\n\nकृपया कीमत, उपलब्धता और डिलीवरी चार्ज की पुष्टि करें।";
+
+ let url="https://wa.me/917281030630?text="+encodeURIComponent(message);
+ window.open(url,"_blank");
 }
 </script>
-
- <section style="background:#e8f5e9;padding:20px;text-align:center;border-radius:12px;margin:20px;">
-  <h2>🚚 SAYUM MART डिलीवरी</h2>
-  <p>हमारी डिलीवरी सेवा जिवन ज्योति, सूरत में उपलब्ध है।</p>
-  <p>डिलीवरी चार्ज और समय की जानकारी WhatsApp पर मिलेगी।</p>
-  <a href="https://wa.me/917281030630?text=Namaste%20SAYUM%20MART%2C%20mujhe%20delivery%20ki%20jankari%20chahiye."
-  style="background:#128C7E;color:white;padding:12px 20px;text-decoration:none;border-radius:8px;display:inline-block;">
-  WhatsApp पर पूछें
-  </a>
- </section>
-
- <section style="background:#fff8e1;padding:22px;text-align:center;border-radius:12px;margin:20px;">
-<h2>🏪 हमारे बारे में</h2>
-<p>SAYUM MART में आपका स्वागत है। यहाँ आपको किराना, दूध, पनीर, फल और सब्जियों की जानकारी मिलेगी।</p>
-<h3>📍 हमारा सेवा क्षेत्र</h3>
-<p>जीवन ज्योति, सूरत, गुजरात</p>
-<h3>📞 हमसे संपर्क करें</h3>
-<a href="https://wa.me/917281030630?text=Namaste%20SAYUM%20MART"
-style="background:#128C7E;color:white;padding:12px 20px;text-decoration:none;border-radius:8px;display:inline-block;">
-WhatsApp पर संपर्क करें
-</a>
- </section>
- 
 </body>
 </html>
