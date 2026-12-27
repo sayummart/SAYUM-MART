@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAYUM MART</title>
+<title>SAYUM MART - Online Grocery Store</title>
 
 <style>
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f1f8f2;
+  background: #f5f8f2;
   color: #222;
 }
 header {
@@ -18,12 +18,11 @@ header {
   text-align: center;
   padding: 25px 10px;
 }
-header h1 {
-  margin: 0;
-  font-size: 32px;
-}
-header p {
-  margin-bottom: 0;
+header h1 { margin: 0; font-size: 32px; }
+header p { margin-bottom: 0; }
+.banner {
+  text-align: center;
+  padding: 25px 10px;
 }
 h2 {
   text-align: center;
@@ -37,15 +36,109 @@ h2 {
 }
 .card {
   background: white;
-  padding: 15px 8px;
+  padding: 18px 8px;
   text-align: center;
   border-radius: 12px;
   box-shadow: 0 2px 7px #ccc;
 }
-.card h3 {
-  font-size: 16px;
+.card h3 { font-size: 17px; }
+button {
+  background: #176b36;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  font-size: 15px;
 }
-.price {
-  font-size: 18px;
-  font-weight: bold;
-  color: #176
+.order {
+  text-align: center;
+  padding: 25px;
+}
+footer {
+  background: #176b36;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🛒 SAYUM MART</h1>
+<p>आपकी अपनी ऑनलाइन किराना दुकान</p>
+</header>
+
+<div class="banner">
+<h2>स्वागत है SAYUM MART में</h2>
+<p>किराना, दूध, फल और सब्जियां अब एक ही जगह!</p>
+</div>
+
+<h2>हमारी कैटेगरी</h2>
+
+<div class="products">
+
+<div class="card">
+<h3>🛍️ किराना सामान</h3>
+<p>चावल, आटा, दाल, तेल</p>
+<button onclick="order('किराना सामान')">ऑर्डर करें</button>
+</div>
+
+<div class="card">
+<h3>🥛 दूध और पनीर</h3>
+<p>दूध, दही, पनीर</p>
+<button onclick="order('दूध और पनीर')">ऑर्डर करें</button>
+</div>
+
+<div class="card">
+<h3>🥦 सब्जियां</h3>
+<p>ताजी हरी सब्जियां</p>
+<button onclick="order('सब्जियां')">ऑर्डर करें</button>
+</div>
+
+<div class="card">
+<h3>🍎 फल</h3>
+<p>मौसमी ताजे फल</p>
+<button onclick="order('फल')">ऑर्डर करें</button>
+</div>
+
+<div class="card">
+<h3>🍳 किचन सामान</h3>
+<p>रसोई की जरूरी चीजें</p>
+<button onclick="order('किचन सामान')">ऑर्डर करें</button>
+</div>
+
+<div class="card">
+<h3>🛒 अन्य सामान</h3>
+<p>रोजमर्रा की जरूरतें</p>
+<button onclick="order('अन्य सामान')">ऑर्डर करें</button>
+</div>
+
+</div>
+
+<div class="order">
+<h2>WhatsApp से ऑर्डर करें</h2>
+<p>अपनी जरूरत का सामान हमें बताएं।</p>
+<button onclick="order('सामान की जानकारी')">
+WhatsApp पर संपर्क करें
+</button>
+</div>
+
+<footer>
+<h3>SAYUM MART</h3>
+<p>आपका भरोसा, हमारी सेवा।</p>
+<p>Jivan Jyoti, Surat, Gujarat</p>
+<p>© 2026 SAYUM MART</p>
+</footer>
+
+<script>
+function order(item) {
+  let number = "91XXXXXXXXXX";
+  let message = "नमस्ते SAYUM MART, मुझे " + item + " चाहिए। कृपया जानकारी दें।";
+  window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank");
+}
+</script>
+
+</body>
+</html>
